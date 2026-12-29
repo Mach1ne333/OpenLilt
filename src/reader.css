@@ -1,0 +1,178 @@
+/* Also embedded in standalone HTML. No external fonts or scripts are fetched. */
+.reader {
+  box-sizing: border-box;
+  max-width: 870px;
+  margin: 0 auto;
+  padding: 32px 24px 84px;
+  font:
+    17px/1.82 'Segoe UI',
+    'Microsoft YaHei',
+    'Noto Sans CJK SC',
+    sans-serif;
+  color: #263632;
+  overflow-wrap: anywhere;
+}
+.reader h1,
+.reader h2,
+.reader h3,
+.reader h4,
+.reader h5,
+.reader h6 {
+  line-height: 1.48;
+  font-weight: 650;
+  break-after: avoid;
+  margin: 1.2em 0 0.6em;
+}
+.reader h1:first-child {
+  margin-top: 0;
+}
+.reader h1 {
+  font-size: 2.04em;
+}
+.reader h2 {
+  border-bottom: 1px solid #dce5e1;
+  font-size: 1.5em;
+  padding-bottom: 6px;
+}
+.reader h3 {
+  font-size: 1.24em;
+}
+.reader a {
+  color: #1e705a;
+  text-underline-offset: 3px;
+}
+.reader .toc {
+  display: grid;
+  gap: 0.15em;
+  border-left: 2px solid #dce5e1;
+  padding-left: 1em;
+  font-size: 0.92em;
+}
+.reader .toc a {
+  text-decoration: none;
+}
+.reader blockquote {
+  color: #62736c;
+  margin: 1em 0;
+  border-left: 3px solid #5e9d89;
+  padding-left: 18px;
+}
+.reader img {
+  max-width: 100%;
+  display: block;
+  margin: auto;
+  height: auto;
+  border-radius: 7px;
+  break-inside: avoid;
+}
+.reader table {
+  border-collapse: collapse;
+  width: 100%;
+  line-height: 1.65;
+  font-size: 0.94em;
+}
+.reader th,
+.reader td {
+  border: 1px solid #dce5e1;
+  padding: 8px 12px;
+  text-align: left;
+}
+.reader th,
+.reader pre {
+  background: #f3f7f5;
+}
+.reader tr:nth-child(2n) td {
+  background: #fafbfa;
+}
+.reader code {
+  font:
+    0.89em/1.65 Consolas,
+    'Liberation Mono',
+    monospace;
+  background: #edf4f1;
+  padding: 0.14em 0.3em;
+  border-radius: 4px;
+  color: #206953;
+  overflow-wrap: anywhere;
+}
+.reader pre {
+  margin: 1.1em 0;
+  white-space: pre-wrap;
+  padding: 14px 18px;
+  border-radius: 7px;
+  overflow-wrap: anywhere;
+  tab-size: 4;
+  line-height: 1.55;
+}
+.reader pre code {
+  color: #293532;
+  background: none;
+  padding: 0;
+}
+.reader mark {
+  background: #fff1b1;
+}
+.reader hr {
+  border: 0;
+  border-top: 1px solid #dce5e1;
+  margin: 28px 0;
+}
+.reader li.task {
+  list-style: none;
+  margin-left: -1em;
+}
+.reader .math-block {
+  max-width: 100%;
+  overflow-x: auto;
+}
+.reader .katex {
+  font-size: 1.13em;
+}
+.reader .hljs-keyword,
+.reader .hljs-built_in {
+  color: #905091;
+}
+.reader .hljs-title,
+.reader .hljs-attr {
+  color: #206794;
+}
+.reader .hljs-string,
+.reader .hljs-regexp {
+  color: #227459;
+}
+.reader .hljs-number,
+.reader .hljs-literal {
+  color: #965a15;
+}
+.reader .hljs-comment {
+  color: #71817a;
+  font-style: italic;
+}
+@page {
+  size: A4;
+  margin: 18mm 18mm 20mm;
+}
+@media print {
+  .reader {
+    padding: 0;
+    font-size: 11pt;
+    line-height: 1.75;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+    margin: 0;
+    max-width: none;
+  }
+  .reader tr,
+  .reader pre,
+  .reader blockquote,
+  .reader .math-block {
+    break-inside: avoid;
+  }
+  .reader p {
+    orphans: 2;
+    widows: 2;
+  }
+  .reader img {
+    max-height: 235mm;
+  }
+}

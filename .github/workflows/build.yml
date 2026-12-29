@@ -1,0 +1,87 @@
+name: Build and test
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  desktop:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2022, ubuntu-22.04]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+
+      - name: Prepare Linux desktop
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb xauth fonts-noto-cjk libgtk-3-0 libnss3 libgbm1 libasound2 libxtst6 libxss1
+      - name: Build and test the Debian package
+        if: runner.os == 'Linux'
+        run: |
+          node scripts/package.mjs linux
+          dpkg-deb --info release/*.deb
+          dpkg-deb -x release/*.deb "$RUNNER_TEMP/installed"
+          export OPENLILT_EXE="$RUNNER_TEMP/installed/opt/OpenLilt/openlilt"
+          xvfb-run -a node scripts/smoke.mjs
+          xvfb-run -a node scripts/extended.mjs
+          xvfb-run -a node scripts/preview.mjs
+
+      - name: Build and test the Windows portable application
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          node scripts/package.mjs win32
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Expand-Archive -Path release/*-windows-x64.zip -DestinationPath "$env:RUNNER_TEMP/openlilt-test"
+          $env:OPENLILT_EXE = "$env:RUNNER_TEMP/openlilt-test/OpenLilt/OpenLilt.exe"
+          node scripts/smoke.mjs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node scripts/extended.mjs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node scripts/preview.mjs
+
+      - name: Compile Windows installer
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $archive = "$env:RUNNER_TEMP/nsis.zip"
+          $url = 'https://downloads.sourceforge.net/project/nsis/NSIS%203/3.13/nsis-3.13.zip'
+          curl.exe --fail --location --retry 3 $url --output $archive
+          if ((Get-FileHash -LiteralPath $archive).Hash -ne 'BA63DFFC4410EE89193E1CB5A41989991BD77C61068DA17E3156D136B7B0B3D8') {
+            throw "NSIS checksum mismatch"
+          }
+          Expand-Archive -LiteralPath $archive -DestinationPath "$env:RUNNER_TEMP/nsis"
+          $env:MAKENSIS = "$env:RUNNER_TEMP/nsis/nsis-3.13/Bin/makensis.exe"
+          node scripts/installer.mjs
+
+      - name: Include the corresponding project source
+        run: git archive --format=zip --prefix=OpenLilt/ --output=release/OpenLilt-source.zip HEAD
+      - uses: actions/upload-artifact@v7
+        with:
+          name: OpenLilt-${{ runner.os }}-x64
+          compression-level: 0
+          if-no-files-found: error
+          path: |
+            release/*.deb
+            release/*.zip
+            release/*.exe
+            release/*.sha256
