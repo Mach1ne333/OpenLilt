@@ -11,7 +11,9 @@
 
 OpenLilt 直接打开本地 Markdown 文件。在同一页里写作、看排版、改表格。把光标移进一段文字就能编辑标记，移开后就能看到效果。按 `Ctrl+/` 随时切换到源码。
 
-**0.2.0** · Windows 10 及以上 x64 · Ubuntu 20.04 及以上 amd64 · [GPL-3.0-only](LICENSE)
+**[v0.2.0](https://github.com/Mach1ne333/OpenLilt/releases/tag/v0.2.0)** · Windows 10 及以上 x64 · Ubuntu 20.04 及以上 amd64 · [GPL-3.0-only](LICENSE)
+
+**直接下载**　[Windows 安装版](https://github.com/Mach1ne333/OpenLilt/releases/download/v0.2.0/OpenLilt-0.2.0-setup-x64.exe) · [Windows 免安装版](https://github.com/Mach1ne333/OpenLilt/releases/download/v0.2.0/OpenLilt-0.2.0-windows-x64.zip) · [Ubuntu 安装包](https://github.com/Mach1ne333/OpenLilt/releases/download/v0.2.0/openlilt_0.2.0_amd64.deb)
 
 ![OpenLilt 的即时编辑视图，左侧为大纲，正文包含插图、引用和表格](docs/windows.png)
 
@@ -19,20 +21,20 @@ OpenLilt 直接打开本地 Markdown 文件。在同一页里写作、看排版�
 
 ## 开始使用
 
-可以直接[从源码运行](#从源码运行)，也可以在 [GitHub Actions](https://github.com/Mach1ne333/OpenLilt/actions/workflows/build.yml) 中选择一次成功的构建，登录 GitHub 后下载对应系统的构建产物，解压后按下表使用。
+从下表选择一个适合你系统的文件即可。所有版本都可以在 [GitHub Releases](https://github.com/Mach1ne333/OpenLilt/releases) 查看，也可以[从源码运行](#从源码运行)。
 
-| 平台 | 选择文件 | 使用方式 |
+| 系统 | 下载 v0.2.0 | 使用方式 |
 | --- | --- | --- |
-| Windows，免安装 | `OpenLilt-0.2.0-windows-x64.zip` | 解压整个目录，双击里面的 `OpenLilt.exe`。保留旁边的资源文件。 |
-| Windows，日常使用 | `OpenLilt-0.2.0-setup-x64.exe` | 退出运行中的 OpenLilt，打开安装向导。安装到当前用户目录，添加开始菜单快捷方式，保留原有的默认打开方式。 |
-| Ubuntu 桌面 | `openlilt_0.2.0_amd64.deb` | 在软件包目录运行下面的命令，随后可从应用列表打开“OpenLilt”。 |
+| Windows x64 | [安装版 · EXE](https://github.com/Mach1ne333/OpenLilt/releases/download/v0.2.0/OpenLilt-0.2.0-setup-x64.exe) | 退出运行中的 OpenLilt，打开安装向导。安装到当前用户目录，添加开始菜单快捷方式，保留原有的默认打开方式。 |
+| Windows x64 | [免安装版 · ZIP](https://github.com/Mach1ne333/OpenLilt/releases/download/v0.2.0/OpenLilt-0.2.0-windows-x64.zip) | 解压整个压缩包，双击 `OpenLilt` 文件夹里的 `OpenLilt.exe`。请保留旁边的资源文件。 |
+| Ubuntu amd64 | [安装包 · DEB](https://github.com/Mach1ne333/OpenLilt/releases/download/v0.2.0/openlilt_0.2.0_amd64.deb) | 在下载目录运行下面的命令，随后可从应用列表打开 OpenLilt。 |
 
 ```sh
 sudo apt install ./openlilt_0.2.0_amd64.deb
 openlilt
 ```
 
-这版提供 x86-64 架构的程序。Ubuntu 若缺少中文字体，可安装发行包推荐的 `fonts-noto-cjk`。Windows 文件尚未做代码签名。使用前请确认来源，并用随包附带的 SHA-256 清单核对文件。实际测试环境见[验证记录](docs/RELEASE.md#验证记录)。
+Windows 程序尚未签名。可下载 [SHA-256 校验清单](https://github.com/Mach1ne333/OpenLilt/releases/download/v0.2.0/SHA256SUMS) 核对文件，也可查看[对应版本的源码 ZIP](https://github.com/Mach1ne333/OpenLilt/releases/download/v0.2.0/OpenLilt-0.2.0-source.zip) 和[测试记录](docs/RELEASE.md#验证记录)。Ubuntu 若缺少中文字体，可安装 `fonts-noto-cjk`。
 
 首次打开会看到可编辑的《山间手记》。试试点一下表格、在大纲中切换章节，或按 `Ctrl+N` 新建自己的笔记。也可以把已有的 `.md` 拖进窗口，无需导入或注册账号。
 
@@ -93,6 +95,10 @@ npm start
 ```
 
 `npm run check` 会执行类型检查、单元测试和两组桌面测试。`npm run pack` 会在 `release/` 生成 Windows 免安装包和 Ubuntu 安装包。Windows 安装向导还需 NSIS。详见[维护指南](docs/RELEASE.md)。
+
+## 项目贡献
+
+[Mach1ne333](https://github.com/Mach1ne333) 负责产品设计与项目维护。[OpenAI Codex](https://github.com/codex)（GPT）协助编写代码、测试和文档。
 
 ## 许可证
 
